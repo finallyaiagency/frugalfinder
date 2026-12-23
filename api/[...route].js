@@ -1,6 +1,6 @@
 // Single catch-all serverless function — routes /api/* internally.
 // Keeps us under Vercel Hobby's 12-function limit.
-import { saveWishlist, getWishlist, listWishlists, appendScan, deleteWishlist, get, put, renewWishlist, getExpiringWishlists, getExpiredWishlists, wishlistStorageHealth } from './_lib/store.js';
+import { saveWishlist, getWishlist, listWishlists, appendScan, deleteWishlist, get, put, renewWishlist, renewAllWishlists, getExpiringWishlists, getExpiredWishlists, wishlistStorageHealth } from './_lib/store.js';
 import { analyzeWishlist, buildUserPrompt } from './_lib/frugal.js';
 import { wishlistFields, matchPreference } from './_lib/wishlist.js';
 import { compareModels, getModelPerf } from './_lib/llm-compare.js';
@@ -143,6 +143,15 @@ export default async function handler(req, res) {
         await deleteWishlist(id);
         return json(res, 200, { ok: true, deleted: id });
       }
+    }
+
+    // ---------------- renew all ----------------
+    if (path === 'renew-all' && method === 'POST') {
+      const body = await readBody(req);
+      const days = parseInt(body.days, 10);
+      if (!Number.isInteger(days) || days < 1 || days > 3650) return json(res, 400, { error: 'days must be between 1 and 3650' });
+      const wishlists = await renewAllWishlists(days);
+      return json(res, 200, { ok: true, renewed: wishlists.length, days, wishlists });
     }
 
     // ---------------- renew ----------------

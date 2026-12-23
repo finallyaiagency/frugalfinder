@@ -5,7 +5,7 @@
 // Memory always mirrors writes for fast reads within a warm instance.
 // Keys are namespaced under ff:.
 
-import { durableGet, durableSet } from './durable.js';
+import { durableGet, durableSet, durableSetMany } from './durable.js';
 
 let memory = null;
 
@@ -133,6 +133,25 @@ export async function listWishlists() {
     out.push(wl);
   }
   return out.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+}
+
+export async function renewAllWishlists(days = 45) {
+  const all = await listWishlists();
+  const now = Date.now();
+  const renewedAt = new Date(now).toISOString();
+  const renewed = all.map(wl => {
+    const currentExpiry = wl.expires_at ? new Date(wl.expires_at).getTime() : now;
+    const extendFrom = Math.max(now, Number.isFinite(currentExpiry) ? currentExpiry : now);
+    return { ...wl, status: 'active', expires_at: new Date(extendFrom + days * 86400e3).toISOString(), renew_count: (wl.renew_count || 0) + 1, last_renewed_at: renewedAt };
+  });
+  if (storageMode() === 'github') {
+    const entries = renewed.map(wl => [`ff:${WL_PREFIX}${wl.id}`, JSON.stringify(wl)]);
+    await durableSetMany(entries);
+    for (const wl of renewed) mem().set(`ff:${WL_PREFIX}${wl.id}`, { v: JSON.stringify(wl) });
+  } else {
+    for (const wl of renewed) await saveWishlist(wl);
+  }
+  return renewed.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 }
 
 export async function renewWishlist(id, days = 45) {

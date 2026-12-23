@@ -75,3 +75,28 @@ export async function durableSet(key, valueStr) {
   } catch {}
   await ghPut(p, valueStr, sha);
 }
+
+
+// Atomically write many records in one Git commit. Used by bulk wishlist actions.
+export async function durableSetMany(entries) {
+  const h = ghHeaders();
+  if (!h) throw new Error('GitHub storage credentials are not configured');
+  if (!Array.isArray(entries) || !entries.length) return true;
+  const api = `https://api.github.com/repos/${REPO}`;
+  const request = async (url, options = {}) => {
+    const res = await fetch(url, { ...options, headers: { ...h, ...(options.headers || {}) } });
+    if (!res.ok) throw new Error(`GitHub batch write ${res.status}: ${(await res.text()).slice(0, 180)}`);
+    return res.json();
+  };
+  const ref = await request(`${api}/git/ref/heads/${BRANCH}`);
+  const parentSha = ref.object.sha;
+  const parent = await request(`${api}/git/commits/${parentSha}`);
+  const blobs = await Promise.all(entries.map(async ([key, value]) => {
+    const blob = await request(`${api}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: String(value), encoding: 'utf-8' }) });
+    return { path: keyToPath(key), mode: '100644', type: 'blob', sha: blob.sha };
+  }));
+  const tree = await request(`${api}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: parent.tree.sha, tree: blobs }) });
+  const commit = await request(`${api}/git/commits`, { method: 'POST', body: JSON.stringify({ message: `store: bulk wishlist renewal @ ${new Date().toISOString()}`, tree: tree.sha, parents: [parentSha] }) });
+  await request(`${api}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
+  return true;
+}
