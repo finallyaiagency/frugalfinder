@@ -28,6 +28,39 @@
   a { color:#1f5a90; overflow-wrap:anywhere; }
   .result, li, p { overflow-wrap:anywhere; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .grid label { margin-top:0; } .actions { display:flex; gap:8px; margin-top:12px; } .actions button { width:auto; margin:0; padding:7px 11px; font-size:.82rem; } .ghost { background:transparent; color:var(--txt); border:1px solid var(--line); } .danger { color:#a94040; border-color:#d8aaaa; } .wish { padding:15px 0; border-bottom:1px solid var(--line); } .wish:last-child { border:0; } .wish-copy { color:var(--dim); margin-top:4px; } .wish-note { color:#4d5b70; font-size:.9rem; margin-top:6px; } @media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-bottom:70px}.brandbar{margin-bottom:58px}}
+
+  /* Wishlist-first, responsive app shell. */
+  .hero {padding:16px max(16px,calc((100% - 900px)/2)) 18px;background:var(--navy);}
+  .brandbar{margin:0}.hero h1,.hero .tag{display:none}.workspace{max-width:900px;margin:0 auto;padding:16px 12px 48px}
+  .card{padding:16px}.wish-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .wish-head h2{font-size:1.65rem;letter-spacing:-.04em}.wl-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .wl-tools input{flex:1;min-width:130px}.wl-tools select{width:auto;max-width:100%}.wl-tools button,.wish-head button{margin:0;width:auto;padding:9px 12px;font-size:.85rem}
+  .view-toggle{display:flex;background:#eae7e2;border-radius:9px;padding:3px;gap:2px}.view-toggle button{border:0;border-radius:7px;background:transparent;color:var(--txt)}
+  .view-toggle button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #0002}
+  .wl-row{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--card);border-radius:9px}
+  .wl-reveal{position:absolute;inset:0 0 auto auto;display:flex;height:76px;align-items:stretch}
+  .wl-reveal button{width:82px;margin:0;border-radius:0;padding:8px;background:#a94040;font-size:.84rem}
+  .wl-reveal button:first-child{background:#276a53}.wl-front{position:relative;background:var(--card);display:flex;align-items:center;gap:8px;transition:transform .18s ease;touch-action:pan-y;min-height:76px}
+  .wl-row.swiped .wl-front{transform:translateX(-164px)}.wl-row.dragging .wl-front{transition:none}
+  .wl-open{display:flex;align-items:center;gap:12px;min-width:0;flex:1;text-align:left;background:transparent;color:var(--txt);margin:0;padding:9px 3px;border:0;font-size:1rem;font-weight:650}
+  .wl-text{min-width:0;flex:1}.wl-text b{display:block;overflow-wrap:anywhere;line-height:1.3}.wl-text small{display:block;font-size:.75rem;color:var(--dim);font-weight:500;margin-top:4px}
+  .wl-text .expired{color:#a94040}.wl-more{margin:0;width:40px;height:44px;padding:0;background:transparent;color:var(--dim);font-size:1.35rem}
+  .wl-thumb{width:56px;height:56px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#e8edf3;color:#405978;flex-shrink:0;position:relative}
+  .wl-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.wl-thumb span{font-size:1.4rem;font-weight:700}.wl-thumb img[hidden]{display:none}
+  .wl-detail{padding:12px 10px 15px 68px;color:var(--txt);font-size:.88rem}.wl-detail p{margin:5px 0}.wl-detail .actions{flex-wrap:wrap}
+  #list.wl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px}
+  .wl-tile{margin:0;padding:0;background:transparent;border:0;aspect-ratio:1;overflow:hidden;border-radius:12px;position:relative;display:block}
+  .wl-tile .wl-thumb{width:100%;height:100%;border-radius:12px}.wl-tile .wl-thumb span{font-size:2rem}
+  .wl-tile .tile-expired{position:absolute;right:7px;top:7px;width:10px;height:10px;border-radius:50%;background:#ad443c;border:2px solid white}
+  dialog.wl-sheet{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--txt);padding:22px;width:min(440px,calc(100% - 24px));max-height:85dvh;overflow:auto;margin:auto;box-shadow:0 15px 60px #0004}
+  dialog::backdrop{background:#101d3670}.wl-sheet h2{font-size:1.25rem;line-height:1.3;margin-bottom:12px}.wl-sheet .wl-detail{padding:0}.wl-sheet .wl-thumb{width:110px;height:110px;margin:0 auto 12px}
+  .wl-sheet .sheet-buttons{display:grid;gap:8px;margin-top:12px}.wl-sheet .sheet-buttons button{margin:0}.wl-sheet .ghost{background:transparent}
+  .wl-sheet .sheet-close{background:transparent;color:var(--dim);margin-top:8px}
+  .wl-status{font-size:.8rem;color:var(--dim);min-height:1.2em;margin-bottom:5px}.wl-status.error{color:#a94040}
+  .add-card>summary{font-size:1rem;color:var(--txt);font-weight:700}.add-card[open]>summary{margin-bottom:14px}
+  @media(max-width:560px){.card{padding:12px}.workspace{padding:10px 8px 35px}.wl-tools select{flex:1}.wl-tools input{flex-basis:100%}#list.wl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-detail{padding-left:8px}dialog.wl-sheet{margin:auto auto 8px}}
+  @media(prefers-reduced-motion:reduce){.wl-front{transition:none}}
+
 </style>
 </head>
 <body>
@@ -45,7 +78,7 @@
   <header class="hero"><div class="brandbar"><b>◈ Frugal<span>Finder</span></b><div style="display:flex;gap:10px;align-items:center"><a href="#workspace" style="color:#fff;background:#263a5f;padding:8px 15px;border-radius:6px;text-decoration:none">Your wishlists</a><button type="button" id="ownerSignOut" style="width:auto;margin:0;padding:8px 12px;font-size:.8rem">Sign out</button></div></div><h1>The smarter way to <span>buy well.</span></h1><p class="tag">Describe what you need. FrugalFinder weighs value, alternatives, condition, and timing—then keeps watching for the right deal.</p></header>
   <main class="workspace" id="workspace">
 
-  <div class="card">
+  <details class="card add-card" id="addCard"><summary>＋ Add a wishlist item</summary>
     <label>What do you want?</label>
     <textarea id="item" placeholder='e.g. "10ft fishing kayak" or paste a listing URL'></textarea>
 
@@ -68,7 +101,7 @@
 
     <button id="go">Analyze + start monitoring</button>
     <div id="out"></div>
-  </div>
+  </details>
 
   <div class="card muted">
     <b>Share from anywhere:</b><br>
@@ -77,37 +110,80 @@
     • API/MCP: POST to <code>/api/wishlists</code> or connect an MCP client to <code>/api/mcp</code>.
   </div>
 
-  <div class="card">
-    <b>Your wishlists</b>
-    <div id="list" class="muted" style="margin-top:8px;">loading…</div>
-  </div>
+  <section class="card" id="wishlistCard">
+    <div class="wish-head"><h2>Wishlists</h2><div class="view-toggle" role="group" aria-label="View"><button id="listView" type="button" aria-pressed="true" aria-label="List view">☰ List</button><button id="gridView" type="button" aria-pressed="false" aria-label="Image grid">▦ Grid</button></div></div>
+    <div class="wl-tools"><input id="wlSearch" type="search" placeholder="Search wishlists" aria-label="Search wishlists"><select id="wlFilter" aria-label="Filter"><option value="all">All items</option><option value="active">Active</option><option value="expired">Expired</option></select><select id="wlSort" aria-label="Sort"><option value="new">Newest</option><option value="title">Title A–Z</option><option value="expiry">Expiration</option></select></div>
+    <div id="wlStatus" class="wl-status" role="status"></div><div id="list" aria-label="Wishlist items">Loading…</div>
+  </section>
+  <dialog id="wlSheet" class="wl-sheet" aria-labelledby="sheetTitle"></dialog>
   </main>
 </div>
 <script>
 const $ = id => document.getElementById(id);
 const sharedItem = new URLSearchParams(location.search).get('item');
 if (sharedItem) $('item').value = sharedItem;
-async function loadList() {
-  try {
-    const r = await fetch('/api/wishlists');
-    const d = await r.json();
-    if (!r.ok || !Array.isArray(d.wishlists)) throw new Error(d.error || `Wishlist API returned HTTP ${r.status}`);
-    if (!d.wishlists?.length) { $('list').innerHTML = 'No wishlists yet — add one above.'; return; }
-    $('list').innerHTML = d.wishlists.map(w => {
-      const expDate = w.expires_at ? new Date(w.expires_at) : null;
-      const daysLeft = expDate ? Math.ceil((expDate.getTime() - Date.now()) / 86400e3) : null;
-      const expBadge = daysLeft !== null ? (daysLeft <= 0 ? '<span class="badge" style="background:#f8d7da;color:#721c24">EXPIRED</span>' : daysLeft <= 3 ? `<span class="badge" style="background:#fff3cd;color:#856404">${daysLeft}d left</span>` : `<span class="badge">${daysLeft}d left</span>`) : '';
-      const renewBtn = w.status === 'active' ? `<button class="ghost" onclick="renewWishlist('${w.id}')">Renew</button>` : '';
-      return `<div class="wish"><a href="/?id=${w.id}"><code>${w.id.slice(0,8)}</code></a> <b>${esc(displayItem(w.item))}</b>
-       <span class="badge">${w.cadence}</span>${w.channel ? `<span class="badge">${w.channel}</span>`:''}
-       <span class="muted">${(w.scans||[]).length} scans · ${esc(w.match_preference||'similar')}</span>
-       ${expBadge}
-       ${w.use_case?`<div class="wish-copy">${esc(brief(w.use_case))}</div>`:''}
-       ${w.notes?`<div class="wish-note">📝 ${esc(brief(w.notes))}</div>`:''}
-       <div class="actions"><button class="ghost" onclick="editWishlist('${w.id}')">Edit</button>${renewBtn}<button class="ghost danger" onclick="deleteWishlist('${w.id}')">Delete</button></div></div>`;
-    }).join('');
-  } catch(e) { $('list').textContent = 'Could not load wishlists: ' + (e.message || 'server error') + '. Your saved items have not been deleted.'; }
+
+let wishes=[], expanded=new Set(), swiped=null, currentSheet=null, pending=new Set(), loaded=false;
+let viewMode='list';
+try{viewMode=localStorage.getItem('ff_view')==='grid'?'grid':'list'}catch{}
+function isExpired(w){return w.status==='expired'||w.status==='archived'||(w.expires_at&&new Date(w.expires_at).getTime()<=Date.now())}
+function setStatus(message='',error=false){$('wlStatus').textContent=message;$('wlStatus').classList.toggle('error',error)}
+function statusText(w){if(isExpired(w))return 'Expired';if(w.status!=='active')return w.status||'Inactive';if(!w.expires_at)return 'Active';const d=Math.ceil((new Date(w.expires_at).getTime()-Date.now())/86400e3);return d+' day'+(d===1?'':'s')+' left'}
+function thumb(w){
+  const title=displayItem(w.item), fallback=title.trim().slice(0,1).toUpperCase()||'•';
+  const candidate=w.thumbnail_data_url||w.thumbnail_url||w.image_url||w.image_data_url||'';
+  const safe=/^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(candidate)||/^https:\/\//i.test(candidate);
+  return '<span class="wl-thumb" aria-hidden="true"><span>'+esc(fallback)+'</span>'+(safe?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+attr(candidate)+'">':'')+'</span>';
 }
+function attr(v){return esc(v).replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function detailHtml(w){
+  const fields=[['Purpose',w.use_case],['Budget',w.budget],['Flexibility',w.flexibility],['Notes',w.notes],['Match',w.match_preference],['Scan cadence',w.cadence],['Expires',w.expires_at?new Date(w.expires_at).toLocaleDateString():null],['Scans',(w.scans||[]).length]];
+  return '<div class="wl-detail">'+fields.filter(([,v])=>v!==null&&v!==undefined&&v!=='').map(([k,v])=>'<p><b>'+esc(k)+':</b> '+esc(v)+'</p>').join('')+'<div class="actions"><button type="button" class="ghost" data-action="edit">Edit</button><button type="button" class="ghost" data-action="renew">Renew</button><button type="button" class="ghost danger" data-action="delete">Delete</button></div></div>';
+}
+function renderList(){
+  const q=$('wlSearch').value.trim().toLowerCase(), filter=$('wlFilter').value, sort=$('wlSort').value;
+  const visible=wishes.filter(w=>(filter==='all'||(filter==='expired'?isExpired(w):!isExpired(w)&&w.status==='active'))&&[w.item,w.notes,w.use_case,w.budget].some(v=>String(v||'').toLowerCase().includes(q)));
+  visible.sort((a,b)=>sort==='title'?displayItem(a.item).localeCompare(displayItem(b.item)):sort==='expiry'?(new Date(a.expires_at||'9999-12-31')-new Date(b.expires_at||'9999-12-31')):(new Date(b.created_at||0)-new Date(a.created_at||0)));
+  $('listView').setAttribute('aria-pressed',String(viewMode==='list'));$('gridView').setAttribute('aria-pressed',String(viewMode==='grid'));
+  $('list').classList.toggle('wl-grid',viewMode==='grid');
+  if(loaded)setStatus(visible.length+' of '+wishes.length+' items · '+wishes.filter(w=>isExpired(w)).length+' expired');
+  $('list').innerHTML=visible.length?visible.map(w=>{
+    const id=attr(w.id), title=esc(displayItem(w.item)), expired=isExpired(w), disabled=pending.has(w.id)?' disabled':'';
+    if(viewMode==='grid')return '<button type="button" class="wl-tile" data-id="'+id+'" data-action="open" aria-label="'+attr(displayItem(w.item)+', '+statusText(w))+'"'+disabled+'>'+thumb(w)+(expired?'<span class="tile-expired" aria-hidden="true"></span>':'')+'</button>';
+    const open=expanded.has(w.id);
+    return '<article class="wl-row'+(swiped===w.id?' swiped':'')+'" data-id="'+id+'"><div class="wl-reveal"><button type="button" data-action="renew"'+disabled+'>Renew</button><button type="button" data-action="delete"'+disabled+'>Delete</button></div><div class="wl-front"><button type="button" class="wl-open" data-action="open" aria-expanded="'+open+'"'+disabled+'>'+thumb(w)+'<span class="wl-text"><b>'+title+'</b><small class="'+(expired?'expired':'')+'">'+esc(statusText(w))+'</small></span><span aria-hidden="true">'+(open?'⌄':'›')+'</span></button><button type="button" class="wl-more" data-action="more" aria-label="More actions for '+attr(displayItem(w.item))+'"'+disabled+'>···</button></div>'+(open?detailHtml(w):'')+'</article>';
+  }).join(''):'<p class="muted">No matching wishlist items.</p>';
+  $('list').querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>img.hidden=true);if(img.complete&&!img.naturalWidth)img.hidden=true});
+}
+async function loadList(){
+  try{const r=await fetch('/api/wishlists',{cache:'no-store'}),d=await r.json();if(!r.ok||!Array.isArray(d.wishlists))throw Error(d.error||'Could not load wishlists');wishes=d.wishlists;loaded=true;renderList();const id=new URLSearchParams(location.search).get('id');if(id&&wishes.some(w=>w.id===id)){expanded.add(id);renderList();document.querySelectorAll('.wl-row').forEach(row=>{if(row.dataset.id===id)row.scrollIntoView({block:'center'})})}}
+  catch(e){setStatus(e.message||'Could not load wishlists',true);$('list').textContent='Could not load wishlists. Refresh to retry.'}
+}
+function switchView(mode){viewMode=mode;swiped=null;try{localStorage.setItem('ff_view',mode)}catch{}renderList()}
+$('listView').onclick=()=>switchView('list');$('gridView').onclick=()=>switchView('grid');
+$('wlSearch').oninput=renderList;$('wlFilter').onchange=renderList;$('wlSort').onchange=renderList;
+function openSheet(id,mode){
+  const w=wishes.find(x=>x.id===id);if(!w)return;currentSheet=id;swiped=null;renderList();
+  const dialog=$('wlSheet'),title=esc(displayItem(w.item));
+  dialog.innerHTML='<h2 id="sheetTitle">'+title+'</h2>'+(mode==='renew'?'<p>Resume monitoring for:</p><div class="sheet-buttons">'+[7,30,45,90,180,365].map(d=>'<button type="button" class="'+(d===45?'':'ghost')+'" data-days="'+d+'">'+(d===365?'1 year':d+' days')+(d===45?' · Default':'')+'</button>').join('')+'</div>':mode==='delete'?'<p>Are you sure? This removes the item from your wishlist.</p><div class="sheet-buttons"><button type="button" style="background:#a94040" data-confirm-delete>Delete</button></div>':thumb(w)+detailHtml(w))+'<button type="button" class="sheet-close" data-close> '+(mode==='details'?'Done':'Cancel')+'</button>';
+  dialog.querySelectorAll('img').forEach(img=>img.onerror=()=>img.hidden=true);
+  if(!dialog.open)dialog.showModal();
+}
+$('wlSheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close'))return $('wlSheet').close();if(b.hasAttribute('data-confirm-delete'))return deleteWishlist(currentSheet,true);if(b.dataset.days)return renewWishlist(currentSheet,Number(b.dataset.days));if(b.dataset.action)handleAction(currentSheet,b.dataset.action)};
+function handleAction(id,action){
+  if(pending.has(id))return;
+  if(action==='open'){if(viewMode==='grid')return openSheet(id,'details');swiped=null;expanded.has(id)?expanded.delete(id):expanded.add(id);renderList()}
+  else if(action==='more'){if(swiped===id){swiped=null;renderList()}else{swiped=id;renderList()}}
+  else if(action==='renew'||action==='delete')openSheet(id,action);
+  else if(action==='edit'){$('wlSheet').close();editWishlist(id)}
+}
+let suppressClickUntil=0, gesture=null;
+$('list').addEventListener('click',e=>{if(Date.now()<suppressClickUntil)return;const b=e.target.closest('[data-action]'),row=b?.closest('[data-id]');if(b&&row)handleAction(row.dataset.id,b.dataset.action)});
+$('list').addEventListener('pointerdown',e=>{const row=e.target.closest('.wl-row'),front=e.target.closest('.wl-front');if(!row||!front||e.pointerType==='mouse'||e.target.closest('.wl-more'))return;gesture={id:row.dataset.id,row,front,x:e.clientX,y:e.clientY,base:swiped===row.dataset.id?-164:0,moved:false,pointer:e.pointerId}});
+$('list').addEventListener('pointermove',e=>{if(!gesture||gesture.pointer!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;if(!gesture.moved&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){gesture=null;return}if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)){gesture.moved=true;gesture.row.classList.add('dragging');gesture.front.style.transform='translateX('+Math.min(0,Math.max(-164,gesture.base+dx))+'px)'}});
+function finishGesture(e,cancelled=false){if(!gesture||gesture.pointer!==e.pointerId)return;const g=gesture;gesture=null;if(g.moved){suppressClickUntil=Date.now()+350;if(!cancelled){const dx=e.clientX-g.x;swiped=g.base+dx<-65?g.id:null}renderList()}}
+$('list').addEventListener('pointerup',e=>finishGesture(e));$('list').addEventListener('pointercancel',e=>finishGesture(e,true));
+if(sharedItem)$('addCard').open=true;
 function esc(s){ return String(s??'').replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
 function displayItem(value){ return /^https?:\/\//i.test(String(value||'')) ? 'Shared product listing' : (value || 'Wishlist item'); }
 function brief(value){ const text=String(value||'').replace(/https?:\/\/\S+/gi, 'Shared listing'); return /^https?:\/\//i.test(text) ? 'Link attached' : (text.length>180 ? text.slice(0,177)+'…' : text); }
@@ -130,44 +206,6 @@ $('go').onclick = async () => {
     $('go').disabled = false;
   }
 };
-// View single wishlist when ?id= is present
-(async () => {
-  const id = new URLSearchParams(location.search).get('id');
-  if (!id) { loadList(); return; }
-  document.querySelector('.card').style.display = 'none';
-  try {
-    const r = await fetch('/api/wishlists?id='+id); const wl = await r.json();
-    if (wl.error) { $('list').textContent = 'Wishlist not found.'; return; }
-    let html = `<h2>${esc(displayItem(wl.item))}</h2><p class="muted">${wl.cadence} scans · created ${new Date(wl.created_at).toLocaleString()} · channel ${wl.channel||'web'}</p>`;
-    if (wl.analysis) {
-      const a = wl.analysis;
-      if (a.recommendation?.target) html += `<div class="card"><b>🎯 Target:</b> ${esc(a.recommendation.target)} <span class="badge">${esc(a.recommendation.condition||'')}</span>
-        ${a.recommendation.good_deal_range?`<br><b>💰 Good deal:</b> ${esc(a.recommendation.good_deal_range)}`:''}
-        ${a.recommendation.where_to_look?`<br><b>📍 Where:</b> ${esc(a.recommendation.where_to_look.join(', '))}`:''}</div>`;
-      if (Array.isArray(a.alternatives)) html += `<div class="card"><b>🔀 Alternatives:</b><ul>${a.alternatives.map(x=>`<li>${esc(x.item)} — ${esc(x.why||'')} <i>${esc(x.est_price_range||'')}</i></li>`).join('')}</ul></div>`;
-      if (a.joy_analysis) html += `<div class="card"><b>⚖️ Joy vs cost:</b> ${esc(a.joy_analysis)}</div>`;
-      if (Array.isArray(a.needs)) html += `<div class="card"><b>✅ Needs parsed:</b> ${a.needs.map(esc).join('; ')}</div>`;
-      if (Array.isArray(a.search_queries)) html += `<details><summary>Search queries the monitor uses</summary><ul>${a.search_queries.map(q=>`<li><code>${esc(q)}</code></li>`).join('')}</ul></details>`;
-      if (a.notes) html += `<p class="muted">💡 ${esc(a.notes)}</p>`;
-      if (wl.model_used) html += `<p class="muted">analyzed by ${esc(wl.model_used)}</p>`;
-    } else if (wl.scan_error) {
-      html += `<div class="card" style="color:var(--warn)">First analysis failed (${esc(wl.scan_error)}). It will retry at next scheduled scan, or hit "scan now".</div>`;
-    } else {
-      html += '<div class="card muted">Analysis pending… refresh in a moment.</div>';
-    }
-    html += `<div class="card">${wl.use_case?`<p><b>What it’s for:</b> ${esc(brief(wl.use_case))}</p>`:''}<p><b>Match mode:</b> ${esc(wl.match_preference||'similar')}</p>${wl.notes?`<p><b>Notes & constraints:</b> ${esc(brief(wl.notes))}</p>`:''}`;
-    if (wl.expires_at) {
-      const expDate = new Date(wl.expires_at);
-      const daysLeft = Math.ceil((expDate.getTime() - Date.now()) / 86400e3);
-      const expStyle = daysLeft <= 0 ? 'color:#a94040;font-weight:700' : daysLeft <= 3 ? 'color:#856404;font-weight:700' : '';
-      html += `<p style="${expStyle}"><b>Expires:</b> ${expDate.toLocaleDateString()} (${daysLeft <= 0 ? 'EXPIRED' : daysLeft + ' days left'})</p>`;
-      if (wl.renew_count > 0) html += `<p class="muted">Renewed ${wl.renew_count} time${wl.renew_count !== 1 ? 's' : ''}</p>`;
-    }
-    html += `<div class="actions"><button onclick="scanNow('${id}')">Scan now</button><button class="ghost" onclick="editWishlist('${id}')">Edit</button><button class="ghost" onclick="renewWishlist('${id}')">Renew</button><button class="ghost danger" onclick="deleteWishlist('${id}')">Delete</button></div></div>`;
-    $('wrap') && 0;
-    document.querySelector('.wrap').innerHTML = html;
-  } catch(e) { console.error(e); }
-})();
 async function scanNow(id){
   await fetch('/api/scan?id='+id, {method:'POST'});
   location.reload();
@@ -180,21 +218,22 @@ async function editWishlist(id){
   const saved=await fetch('/api/wishlists?id='+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({item,notes,match_preference})});
   if(!saved.ok)return alert('Could not save changes.'); location.reload();
 }
-async function renewWishlist(id) {
-  if (!confirm('Renew this wishlist for another 45 days?')) return;
-  const r = await fetch('/api/renew?id=' + id, { method: 'POST' });
-  const d = await r.json();
-  if (!r.ok || !d.ok) return alert('Could not renew wishlist.');
-  alert('Renewed! New expiry: ' + new Date(d.wishlist.expires_at).toLocaleDateString());
-  loadList();
+
+async function renewWishlist(id,days){
+  if(!days)return openSheet(id,'renew');
+  if(pending.has(id))return;pending.add(id);
+  const dialog=$('wlSheet');dialog.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{const r=await fetch('/api/wishlists?id='+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'active',expires_in_days:days})}),d=await r.json();if(!r.ok||!d.ok||!d.wishlist)throw Error(d.error||'Could not renew wishlist');wishes=wishes.map(w=>w.id===id?d.wishlist:w);dialog.close();}
+  catch(e){dialog.close();setTimeout(()=>setStatus(e.message||'Renewal failed',true),0)}
+  finally{pending.delete(id);renderList()}
 }
-async function deleteWishlist(id) {
-  if (!confirm('Delete this wishlist? This cannot be undone.')) return;
-  const r = await fetch('/api/wishlists?id=' + id, { method: 'DELETE' });
-  const d = await r.json();
-  if (!r.ok || !d.ok) return alert('Could not delete wishlist.');
-  alert('Deleted.');
-  loadList();
+async function deleteWishlist(id,confirmed=false){
+  if(!confirmed)return openSheet(id,'delete');
+  if(pending.has(id))return;pending.add(id);
+  const dialog=$('wlSheet');dialog.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{const r=await fetch('/api/wishlists?id='+encodeURIComponent(id),{method:'DELETE'}),d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Could not delete wishlist');wishes=wishes.filter(w=>w.id!==id);expanded.delete(id);swiped=null;dialog.close();}
+  catch(e){dialog.close();setTimeout(()=>setStatus(e.message||'Deletion failed',true),0)}
+  finally{pending.delete(id);renderList()}
 }
 </script>
 <script>
@@ -204,6 +243,8 @@ async function deleteWishlist(id) {
     if (response.ok) {
       document.getElementById('ownerLogin').style.display = 'none';
       document.getElementById('ownerApp').style.display = '';
+      loadList();
+      if(!sharedItem)document.getElementById('workspace').prepend(document.getElementById('wishlistCard'));
     }
   } catch { /* Login panel remains visible when offline. */ }
 })();
