@@ -1,6 +1,6 @@
 // Single catch-all serverless function — routes /api/* internally.
 // Keeps us under Vercel Hobby's 12-function limit.
-import { saveWishlist, getWishlist, listWishlists, appendScan, deleteWishlist, get, put, renewWishlist, renewAllWishlists, getExpiringWishlists, getExpiredWishlists, wishlistStorageHealth } from './_lib/store.js';
+import { saveWishlist, getWishlist, listWishlists, appendScan, deleteWishlist, get, put, renewWishlist, renewAllWishlists, getWishlistPriceObservations, getExpiringWishlists, getExpiredWishlists, wishlistStorageHealth } from './_lib/store.js';
 import { analyzeWishlist, buildUserPrompt } from './_lib/frugal.js';
 import { wishlistFields, matchPreference } from './_lib/wishlist.js';
 import { compareModels, getModelPerf } from './_lib/llm-compare.js';
@@ -112,7 +112,11 @@ export default async function handler(req, res) {
       }
 
       if (method === 'GET') {
-        return json(res, 200, { wishlists: await listWishlists() });
+        const wishlists = await listWishlists();
+        let price_observations = { version: 1, items: {} }, price_observations_error = false;
+        try { price_observations = await getWishlistPriceObservations(); } catch (error) { price_observations_error = true; console.error('Price observation read failed:', error.message); }
+        res.setHeader('Cache-Control', 'no-store');
+        return json(res, 200, { wishlists, price_observations, price_observations_error });
       }
 
       if (method === 'PATCH' && id) {

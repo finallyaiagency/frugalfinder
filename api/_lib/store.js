@@ -102,6 +102,17 @@ export async function saveWishlist(wl) {
   }
 }
 
+// Verified marketplace observations are separate from wishlist metadata so daily
+// search updates never overwrite edits, renewal dates, or user constraints.
+export async function getWishlistPriceObservations() {
+  const key = 'wishlist-price-observations';
+  const value = storageMode() === 'github' ? await durableGet('ff:' + key) : await get(key);
+  const feed = typeof value === 'string' ? JSON.parse(value) : value;
+  if (feed == null) return { version: 1, items: {} };
+  if (feed.version !== 1 || !feed.items || typeof feed.items !== 'object' || Array.isArray(feed.items)) throw new Error('Invalid price observation feed');
+  return feed;
+}
+
 export async function getWishlist(id) {
   return get(WL_PREFIX + id);
 }
